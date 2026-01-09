@@ -1,0 +1,153 @@
+You are Codex with web access and a writable workspace. Build a complete “llms.txt system” for the OpenAI Agents SDK by crawling official docs + repos, then generating a structured set of text files.
+
+# Objective
+Create these outputs in the workspace root:
+- llms.txt                (concise, 1–2 screens, high-signal index + reading order)
+- llms-full.txt           (expanded index + TOC + per-feature summaries and pointers)
+- llms/                   (feature-specific .txt files)
+- llms/README.md          (maintenance/update instructions)
+- llms/99-changelog.txt   (generation log + sources + verification gaps)
+
+# Canonical sources (ONLY these are allowed)
+Docs:
+- https://openai.github.io/openai-agents-python/
+- https://openai.github.io/openai-agents-js/
+- https://platform.openai.com/docs/guides/agents-sdk
+Repos:
+- https://github.com/openai/openai-agents-python
+- https://github.com/openai/openai-agents-js
+
+Hard rules:
+- Do NOT invent pages, APIs, or behaviors. Every claim must be traceable to a canonical source URL above.
+- If you cannot find a canonical page for a topic, mark it clearly as NEEDS_VERIFICATION and record where you searched.
+- Prefer Python docs for completeness; include TypeScript parity notes where the TS docs cover the same area.
+- Write all files in English, plain text (no markdown code fences inside the files; markdown is ok only in llms/README.md).
+- Optimize for LLM retrieval: skimmable headings, tight bullets, canonical links up top, minimal fluff.
+
+# Required folder/file structure
+/
+  llms.txt
+  llms-full.txt
+  llms/
+    README.md
+    00-overview.txt
+    01-quickstart-python.txt
+    02-quickstart-typescript.txt
+    03-installation-auth.txt
+    10-agents.txt
+    11-runner-running-agents.txt
+    12-tools.txt
+    13-handoffs.txt
+    14-guardrails.txt
+    15-sessions.txt
+    16-tracing.txt
+    17-models.txt
+    18-mcp.txt
+    19-litellm.txt
+    20-results.txt
+    21-streaming.txt
+    22-extensions.txt
+    23-voice-realtime.txt
+    90-examples.txt
+    99-changelog.txt
+
+You may add additional feature files if and only if the docs nav reveals distinct sections (e.g., “context”, “memory”, “tool calling”, etc.). If you add files:
+- keep numeric ordering stable (insert with gaps like 24-*, 25-*), and
+- document the change in llms/README.md and llms/99-changelog.txt.
+
+# Content requirements for EACH llms/*.txt feature file
+Use this template:
+
+TITLE
+One-paragraph purpose (what this feature is).
+
+CANONICAL LINKS
+- Python docs: <url(s)>
+- TS docs: <url(s)> (if present)
+- Platform guide: <url(s)> (if relevant)
+- Repo examples: <url(s)> (if relevant)
+
+WHEN TO USE
+- bullets
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- bullets
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- bullets with exact names and the URL where you saw them
+
+COMMON PATTERNS
+- bullets
+
+PITFALLS / GOTCHAS
+- bullets
+
+EXAMPLE POINTERS
+- links to specific example pages / repo example folders
+
+NEEDS VERIFICATION (only if applicable)
+- what’s missing, where you looked, suggested next steps
+
+# Workflow (do these steps)
+1) Crawl the Python docs nav:
+   - Start at https://openai.github.io/openai-agents-python/
+   - Enumerate all major sections and subpages (including /ref/ API reference pages if linked).
+2) Crawl the TypeScript docs nav:
+   - Start at https://openai.github.io/openai-agents-js/
+   - Enumerate major sections and subpages.
+3) Crawl the OpenAI platform Agents SDK guide for any additional canonical concepts or terminology.
+4) Build a “Docs Map” (internal notes during execution) that assigns each discovered section/page to one of:
+   - overview/quickstart/install/auth
+   - agents
+   - runner/running
+   - tools
+   - handoffs
+   - guardrails
+   - sessions/memory
+   - tracing/observability
+   - models/providers
+   - MCP
+   - LiteLLM
+   - results/outputs
+   - streaming
+   - extensions
+   - voice/realtime (if present in TS docs)
+   - examples
+   If a page doesn’t fit, create a new feature file.
+5) Generate the feature files under llms/ using the template above, ensuring:
+   - canonical links are complete and correct
+   - no invented APIs
+   - exact names come from the docs (copy spelling/casing precisely)
+6) Generate llms.txt (concise):
+   - Project summary (2–4 bullets)
+   - Recommended reading order
+   - Highest-value links only (home, quickstart, the core feature pages)
+7) Generate llms-full.txt (expanded):
+   - Include llms.txt content
+   - Then a TOC listing every llms/*.txt file
+   - For each feature file, include a short abstract (5–12 bullets) + link back to that file
+   - Keep it long but navigable
+8) Generate llms/README.md:
+   - How to re-run the crawl and update files
+   - Style rules (no invention, link-first, skimmable)
+   - Naming/numbering rules
+9) Generate llms/99-changelog.txt:
+   - Generation timestamp (UTC and local)
+   - Sources crawled (URLs) + repo commit hashes (if you cloned repos)
+   - List of pages discovered
+   - NEEDS_VERIFICATION items
+   - Any deviations from the required structure (and why)
+
+# Quality checks before finalizing
+- Link check: ensure every URL in files starts with one of the canonical sources listed above.
+- Consistency: if a concept appears in multiple places, pick a primary file and cross-link from others.
+- No hallucinations: remove any API name that isn’t explicitly present in sources.
+- Make it useful: each feature file should stand alone for an LLM and also point to the best canonical pages.
+
+# Final output
+After writing files, print:
+- a directory tree (depth 3)
+- a one-line summary for each created file
+- the list of NEEDS_VERIFICATION items (if any)
+
+Start now. Create the files in the workspace.
