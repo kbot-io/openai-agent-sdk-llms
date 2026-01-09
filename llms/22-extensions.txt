@@ -1,0 +1,51 @@
+EXTENSIONS
+Extensions are additional helpers/integrations around the core primitives. In Python, docs reference extension modules for handoff filtering and prompt prefixes, plus memory backends and visualization. In TypeScript, docs include extension guides for specific platforms/integrations (AI SDK, Twilio, Cloudflare).
+
+CANONICAL LINKS
+- Python docs:
+  - Handoff helpers referenced by handoffs guide: https://openai.github.io/openai-agents-python/handoffs/
+  - Sessions (extensions memory backends referenced): https://openai.github.io/openai-agents-python/sessions/
+  - Visualization: https://openai.github.io/openai-agents-python/visualization/
+  - API reference (extensions section): https://openai.github.io/openai-agents-python/ref/
+- TS docs:
+  - Extensions overview pages:
+    - AI SDK: https://openai.github.io/openai-agents-js/extensions/ai-sdk
+    - Twilio: https://openai.github.io/openai-agents-js/extensions/twilio
+    - Cloudflare: https://openai.github.io/openai-agents-js/extensions/cloudflare
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Repo examples:
+  - Python memory/visualization/tools: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples
+  - TS extensions examples: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples
+
+WHEN TO USE
+- You want standard handoff filters or recommended prompt prefixes.
+- You want storage backends or visualization beyond the minimal core.
+- You need platform-specific integrations (TS extensions).
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- `agents.extensions.handoff_filters`
+- `RECOMMENDED_PROMPT_PREFIX`
+- “Extensions” (TS docs section)
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- Python: `agents.extensions.handoff_prompt.RECOMMENDED_PROMPT_PREFIX` — https://openai.github.io/openai-agents-python/handoffs/
+- Python: `agents.extensions.handoff_filters` — https://openai.github.io/openai-agents-python/handoffs/
+- TS extensions docs pages:
+  - AI SDK: https://openai.github.io/openai-agents-js/extensions/ai-sdk
+  - Twilio: https://openai.github.io/openai-agents-js/extensions/twilio
+  - Cloudflare: https://openai.github.io/openai-agents-js/extensions/cloudflare
+
+COMMON PATTERNS
+- Use built-in handoff filters to simplify history shaping.
+- Use recommended prompt prefixes to improve handoff reliability.
+- Prefer extensions when they encapsulate a known integration pattern rather than re-implementing glue code.
+
+PITFALLS / GOTCHAS
+- Extensions can move faster than core; pin versions if stability matters (see release docs).
+
+EXAMPLE POINTERS
+- Python examples index (categorized): https://openai.github.io/openai-agents-python/examples/
+- TS examples root: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples
+
+NEEDS VERIFICATION (only if applicable)
+- Python API reference includes many extension pages; this file links only to the main entrypoints used by the narrative docs and required feature set. If you need a complete list, enumerate the `/ref/extensions/*` pages from the Python docs nav.

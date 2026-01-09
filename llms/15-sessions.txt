@@ -1,0 +1,45 @@
+SESSIONS (MEMORY)
+Sessions provide built-in memory to maintain conversation history across multiple runs. With a session, the runner prepends stored history before each run and persists new items after runs, removing the need to manually carry forward `.to_input_list()` / history arrays.
+
+CANONICAL LINKS
+- Python docs:
+  - Sessions overview: https://openai.github.io/openai-agents-python/sessions/
+  - SQLAlchemy session: https://openai.github.io/openai-agents-python/sessions/sqlalchemy_session/
+  - Advanced SQLite session: https://openai.github.io/openai-agents-python/sessions/advanced_sqlite_session/
+  - Encrypted session: https://openai.github.io/openai-agents-python/sessions/encrypted_session/
+- TS docs: https://openai.github.io/openai-agents-js/guides/sessions
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Repo examples:
+  - Python memory: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/memory
+  - TS memory: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/memory
+
+WHEN TO USE
+- Any multi-turn chat/assistant where continuity matters.
+- You want persistent storage (SQLite/SQLAlchemy/etc.) instead of in-memory history.
+- You want CRUD operations on the transcript (undo/clear).
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- “Sessions automatically: Retrieves conversation history before each run; Stores new messages after each run”
+- `SQLiteSession` (Python)
+- `OpenAIConversationsSession` (Python + TS)
+- `MemorySession` (TS)
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- Python: `SQLiteSession`, `OpenAIConversationsSession` — https://openai.github.io/openai-agents-python/sessions/
+- Python extensions: `SQLAlchemySession`, `AdvancedSQLiteSession`, `EncryptedSession` — https://openai.github.io/openai-agents-python/sessions/
+- TS: `Session` (interface), `OpenAIConversationsSession`, `MemorySession`, `OpenAIResponsesCompactionSession` — https://openai.github.io/openai-agents-js/guides/sessions
+
+COMMON PATTERNS
+- Chat loop: pass the same session instance across turns; let the runner handle merges/persistence.
+- For “undo last message”: use `pop_item()` (Python) / `popItem()` (TS) then rerun.
+- Swap implementations without changing the runner logic (both docs emphasize interface-based design).
+
+PITFALLS / GOTCHAS
+- TS notes a compaction decorator intended for Responses-model workflows and warns about pairing it with Conversations-based sessions; follow the TS sessions guide.
+
+EXAMPLE POINTERS
+- Python session backends: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/memory
+- TS session examples: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/sessions
+
+NEEDS VERIFICATION (only if applicable)
+- None.

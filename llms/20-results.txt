@@ -1,0 +1,44 @@
+RESULTS / OUTPUTS
+Running an agent returns a result object that includes the final output plus the full history of what happened (messages, tool calls, handoffs, reasoning items, raw model responses), enabling chat loops and post-run inspection.
+
+CANONICAL LINKS
+- Python docs: https://openai.github.io/openai-agents-python/results/
+- TS docs: https://openai.github.io/openai-agents-js/guides/results
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Repo examples:
+  - Python basic (results usage patterns appear throughout): https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/basic
+  - TS results examples: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/results
+
+WHEN TO USE
+- You need the final answer plus auditability (what tools ran, which handoffs occurred).
+- You need to carry conversation forward to the next turn.
+- You need a resumable state object (TS) for HITL workflows.
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- `RunResult` / `RunResultStreaming` (Python)
+- `RunResult` / `StreamedRunResult` (TS)
+- `final_output` (Python) / `finalOutput` (TS)
+- `to_input_list()` (Python)
+- `history` (TS)
+- `new_items` (Python) / `newItems` (TS)
+- `state` (TS)
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- Python: `RunResult`, `RunResultBase`, `RunResultStreaming` — https://openai.github.io/openai-agents-python/results/
+- Python run items: `MessageOutputItem`, `HandoffCallItem`, `HandoffOutputItem`, `ToolCallItem`, `ToolCallOutputItem`, `ReasoningItem` — https://openai.github.io/openai-agents-python/results/
+- TS: `RunResult`, `StreamedRunResult` — https://openai.github.io/openai-agents-js/guides/results
+
+COMMON PATTERNS
+- Chat loop: take `to_input_list()` (Python) or `result.history` (TS) and append new user input for the next turn.
+- Store `last_agent` / `lastAgent` to continue from the appropriate specialist after a handoff.
+- Inspect `new_items` / `newItems` to drive UI components (tool call widgets, handoff badges, reasoning panels).
+
+PITFALLS / GOTCHAS
+- TypeScript notes output typing with handoffs: use `Agent.create()` to get a union type across possible handoffs for `finalOutput`.
+
+EXAMPLE POINTERS
+- TS history loop example folder: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/results
+- Python “basic” examples: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/basic
+
+NEEDS VERIFICATION (only if applicable)
+- None.

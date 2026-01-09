@@ -1,0 +1,39 @@
+CONTEXT (LOCAL VS LLM-VISIBLE)
+Both SDKs distinguish between (1) local context available to your code during a run (dependency injection / shared state), and (2) the context the LLM can “see”, which comes only from the conversation history. Local context is explicitly documented as not being sent to the LLM.
+
+CANONICAL LINKS
+- Python docs: https://openai.github.io/openai-agents-python/context/
+- TS docs: https://openai.github.io/openai-agents-js/guides/context
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Repo examples:
+  - TS context examples: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/context
+
+WHEN TO USE
+- You need to pass dependencies/state (DB clients, user metadata, feature flags) to tools, hooks, handoffs, guardrails.
+- You need tool-call metadata during execution (Python ToolContext).
+- You want to decide what the LLM sees vs what stays local.
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- “Local context”
+- “Agent/LLM context”
+- `RunContextWrapper` (Python)
+- `ToolContext` (Python)
+- `RunContext<T>` (TS)
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- Python: `RunContextWrapper`, `ToolContext` — https://openai.github.io/openai-agents-python/context/
+- TS: `RunContext` — https://openai.github.io/openai-agents-js/guides/context
+
+COMMON PATTERNS
+- Put secrets and heavy dependencies in local context; expose only minimal, necessary information to the LLM via instructions/tools.
+- For LLM-visible context, either: dynamic instructions, add input items, or provide tools for on-demand retrieval (both docs list these options).
+
+PITFALLS / GOTCHAS
+- Both docs emphasize: the local context object is not sent to the LLM; do not assume the model can “see” it.
+- Keep a single consistent context type across all components in a run (both docs call out type consistency).
+
+EXAMPLE POINTERS
+- TS local context example folder: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/context
+
+NEEDS VERIFICATION (only if applicable)
+- None.

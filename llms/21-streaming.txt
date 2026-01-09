@@ -1,0 +1,44 @@
+STREAMING
+Streaming exposes incremental updates during a run (token deltas and/or higher-level events like items generated and agent switches). Both SDKs describe multiple event types and common patterns to extract only the text stream when that’s all you need.
+
+CANONICAL LINKS
+- Python docs: https://openai.github.io/openai-agents-python/streaming/
+- TS docs: https://openai.github.io/openai-agents-js/guides/streaming
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Repo examples:
+  - Python patterns: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/agent_patterns
+  - TS streaming docs examples: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/streaming
+
+WHEN TO USE
+- You need low-latency UI updates while the model is generating.
+- You want progress updates at “tool ran / message completed / handoff occurred” granularity.
+- You want streaming-compatible HITL interruptions (TS).
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- `run_streamed()` (Python)
+- `stream_events()` (Python)
+- `{ stream: true }` (TS)
+- `toTextStream()` (TS)
+- `raw_response_event` / `raw_model_stream_event`
+- `run_item_stream_event`
+- `agent_updated_stream_event`
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- Python: `Runner.run_streamed`, `RunResultStreaming`, `StreamEvent` — https://openai.github.io/openai-agents-python/streaming/
+- TS: `StreamedRunResult` — https://openai.github.io/openai-agents-js/guides/results
+
+COMMON PATTERNS
+- Token-level text: consume raw model events and extract text deltas (Python guide shows type checks).
+- Item-level progress: ignore raw deltas and handle item/agent update events for UI.
+- TS: prefer `toTextStream()` when you only need emitted text.
+
+PITFALLS / GOTCHAS
+- TS: always await `stream.completed` before exiting (documented in streaming guide).
+- TS: when resuming from a `RunState`, specify streaming again if you want resumed streaming (documented in streaming guide).
+
+EXAMPLE POINTERS
+- TS streamed event handling: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/streaming
+- TS streamed agent pattern: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/agent-patterns
+
+NEEDS VERIFICATION (only if applicable)
+- None.

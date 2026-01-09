@@ -1,0 +1,36 @@
+TROUBLESHOOTING
+The TS docs include a troubleshooting page covering supported runtimes/environments, limitations (Cloudflare Workers, browsers, v8 isolates), and debug logging namespaces. The Python docs include debug logging guidance in the config guide.
+
+CANONICAL LINKS
+- Python docs (debug logging): https://openai.github.io/openai-agents-python/config/
+- TS docs: https://openai.github.io/openai-agents-js/guides/troubleshooting
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+
+WHEN TO USE
+- You’re running in a non-standard runtime (Workers, browser, isolates) and things break.
+- You need to turn on debug logging to diagnose tool calls, model calls, or realtime issues.
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- “Supported environments”
+- “Limited support”
+- `DEBUG=openai-agents:*`
+- Debug namespaces: `openai-agents:core`, `openai-agents:openai`, `openai-agents:realtime`
+- Python: `enable_verbose_stdout_logging()`
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- Python: `enable_verbose_stdout_logging` — https://openai.github.io/openai-agents-python/config/
+- TS: `getLogger` — https://openai.github.io/openai-agents-js/guides/config
+
+COMMON PATTERNS
+- Scope debug logs to the area you’re investigating (core vs openai vs realtime).
+- For Workers, follow the TS tracing guide for trace flushing/forceFlush patterns (TS troubleshooting points to tracing).
+
+PITFALLS / GOTCHAS
+- TS docs note tracing is currently not supported in browsers.
+- TS docs describe Cloudflare Worker WebSocket restrictions and mention a Cloudflare transport layer; use the canonical TS docs for specifics.
+
+EXAMPLE POINTERS
+- TS tracing + Cloudflare example: https://openai.github.io/openai-agents-js/guides/tracing
+
+NEEDS VERIFICATION (only if applicable)
+- None.

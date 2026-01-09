@@ -1,0 +1,44 @@
+AGENTS
+Agents are the primary unit of configuration: an LLM configured with a name, instructions, optional tools, optional handoffs, model configuration, and (optionally) an output type for structured outputs.
+
+CANONICAL LINKS
+- Python docs: https://openai.github.io/openai-agents-python/agents/
+- TS docs: https://openai.github.io/openai-agents-js/guides/agents
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Repo examples:
+  - Python basic: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/basic
+  - TS docs agents: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/agents
+
+WHEN TO USE
+- You need to define an LLM “role” with specific instructions and tools.
+- You want to specify structured output parsing (`output_type` / `outputType`) or enforce tool calling behavior.
+- You want to attach lifecycle hooks / observe agent lifecycle (where supported).
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- “instructions”
+- “output_type” (Python) / “outputType” (TS)
+- “Dynamic instructions”
+- “Lifecycle events (hooks)” (Python) / “Lifecycle hooks” (TS)
+- “Forcing tool use”
+- “Tool Use Behavior” (Python) / “toolUseBehavior” (TS)
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- Python: `Agent`, `AgentHooks`, `ModelSettings` — https://openai.github.io/openai-agents-python/agents/
+- Python: `StopAtTools`, `ToolsToFinalOutputFunction` — https://openai.github.io/openai-agents-python/agents/
+- TS: `Agent` — https://openai.github.io/openai-agents-js/openai/agents/classes/agent/
+- TS: `AgentConfiguration` — https://openai.github.io/openai-agents-js/openai/agents/interfaces/agentconfiguration/
+
+COMMON PATTERNS
+- Keep agents narrow: one “job” per agent; compose via tools or handoffs.
+- Use dynamic instructions when you need prompt content derived from local context at run time (both SDKs support functions for instructions).
+- Use “agents as tools” when you want a manager agent to retain control; use handoffs when you want a specialist to take over the conversation.
+
+PITFALLS / GOTCHAS
+- Tool use forcing: both SDKs document a `tool_choice` / `toolChoice` knob; be careful to avoid infinite tool-call loops (TS notes resetting `tool_choice` back to auto after a tool call).
+
+EXAMPLE POINTERS
+- Python “agents as tools” patterns: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/agent_patterns
+- TS “Agent” guide examples: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/agents
+
+NEEDS VERIFICATION (only if applicable)
+- None.

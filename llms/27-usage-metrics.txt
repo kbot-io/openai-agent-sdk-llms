@@ -1,0 +1,38 @@
+USAGE METRICS
+The Python SDK documents automatic token usage tracking per run (requests, input/output tokens, totals, and per-request entries) and how to access it on the run context wrapper. It also documents how to enable usage metrics for LiteLLM models. (TypeScript usage tracking is not covered in the TS guides examined; see NEEDS_VERIFICATION.)
+
+CANONICAL LINKS
+- Python docs: https://openai.github.io/openai-agents-python/usage/
+- TS docs: (no dedicated “usage” guide page found; see NEEDS_VERIFICATION)
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Repo examples:
+  - Python basic (includes usage examples per docs category list): https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/basic
+
+WHEN TO USE
+- Cost monitoring, rate limiting, and analytics per run.
+- Debugging token spikes (per-request breakdown).
+- Recording usage alongside sessions (multi-turn chat).
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- “Usage”
+- `result.context_wrapper.usage`
+- `request_usage_entries`
+- `ModelSettings(include_usage=True)` (LiteLLM)
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- Python: `Usage`, `RequestUsage`, `RunContextWrapper`, `RunHooks` — https://openai.github.io/openai-agents-python/usage/
+
+COMMON PATTERNS
+- After each run, log `usage.total_tokens` and `usage.requests` for monitoring.
+- Iterate `request_usage_entries` to attribute cost to stages (handoffs, tool-triggered model calls, etc.).
+
+PITFALLS / GOTCHAS
+- LiteLLM usage is opt-in via model settings per docs.
+
+EXAMPLE POINTERS
+- Python examples (includes “Usage tracking” in category listing): https://openai.github.io/openai-agents-python/examples/
+
+NEEDS VERIFICATION (only if applicable)
+- TypeScript usage metrics: no TS guide section dedicated to usage was found. Searched:
+  - https://openai.github.io/openai-agents-js/ (site nav)
+  - `docs/src/content/docs/guides/*` in https://github.com/openai/openai-agents-js

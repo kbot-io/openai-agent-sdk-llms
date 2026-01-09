@@ -1,0 +1,38 @@
+PYTHON QUICKSTART
+The Python quickstart walks you through installing `openai-agents`, setting `OPENAI_API_KEY`, defining one or more `Agent` instances (with optional handoffs and guardrails), and running them via `Runner.run(...)` or `Runner.run_sync(...)`, producing a `RunResult` whose `final_output` is the primary output.
+
+CANONICAL LINKS
+- Python docs: https://openai.github.io/openai-agents-python/quickstart/
+- TS docs: https://openai.github.io/openai-agents-js/guides/quickstart (for parity)
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Repo examples:
+  - Python basic: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/basic
+
+WHEN TO USE
+- First time setup for the Python SDK.
+- You want a minimal, end-to-end “Agent -> Runner -> RunResult.final_output” loop.
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- “Quickstart”
+- “handoff_descriptions”
+- “View your traces”
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- `Agent` — https://openai.github.io/openai-agents-python/quickstart/
+- `Runner.run`, `Runner.run_sync` — https://openai.github.io/openai-agents-python/running_agents/
+- `GuardrailFunctionOutput` — https://openai.github.io/openai-agents-python/quickstart/
+
+COMMON PATTERNS
+- Start with one agent; then add specialized agents and a triage agent that has `handoffs=[...]`.
+- Use an input guardrail agent (fast/cheap model) to block expensive runs when needed.
+
+PITFALLS / GOTCHAS
+- The docs require setting `OPENAI_API_KEY` before running examples.
+- Input guardrails only run when the agent is the first agent (see guardrails guide).
+
+EXAMPLE POINTERS
+- Python “hello world” style examples: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/basic
+- Multi-agent patterns: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/agent_patterns
+
+NEEDS VERIFICATION (only if applicable)
+- None.

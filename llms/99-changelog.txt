@@ -1,0 +1,144 @@
+LLMS GENERATION CHANGELOG
+
+Generation timestamp
+- UTC: 2026-01-09T03:57:11Z
+- Local: 2026-01-09 11:57:11 CST
+
+Canonical sources crawled (ONLY)
+- Python docs: https://openai.github.io/openai-agents-python/
+- TypeScript docs: https://openai.github.io/openai-agents-js/
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Python repo: https://github.com/openai/openai-agents-python
+- TypeScript repo: https://github.com/openai/openai-agents-js
+
+Repo commits used for example links (pinned)
+- openai/openai-agents-python: 09443fd044e5d58a523ab06e243ed68985788145
+- openai/openai-agents-js: 3b368cb7268a99073c542d4e339102a4012a92d4
+
+Docs map (how pages were assigned)
+- overview/quickstart/install/auth:
+  - Python: index, quickstart
+  - TS: index, quickstart
+- agents:
+  - Python: agents
+  - TS: guides/agents + TypeDoc Agent
+- runner/running:
+  - Python: running_agents
+  - TS: guides/running-agents + Runner/run
+- tools:
+  - Python: tools
+  - TS: guides/tools + tool()
+- handoffs:
+  - Python: handoffs
+  - TS: guides/handoffs + handoff()
+- guardrails:
+  - Python: guardrails
+  - TS: guides/guardrails
+- sessions/memory:
+  - Python: sessions/* + memory refs mentioned in sessions doc
+  - TS: guides/sessions
+- tracing/observability:
+  - Python: tracing
+  - TS: guides/tracing + withTrace()
+- models/providers:
+  - Python: models/* (including litellm)
+  - TS: guides/models
+- MCP:
+  - Python: mcp
+  - TS: guides/mcp
+- results/outputs:
+  - Python: results
+  - TS: guides/results
+- streaming:
+  - Python: streaming
+  - TS: guides/streaming
+- extensions:
+  - Python: extensions referenced across handoffs/sessions/visualization + API ref “Extensions”
+  - TS: extensions/* docs pages
+- voice/realtime:
+  - Python: voice/* and realtime/*
+  - TS: guides/voice-agents/*
+- examples:
+  - Python: docs examples page + repo examples/*
+  - TS: repo examples/*
+
+Pages discovered (Python docs nav; English)
+- Primary narrative pages (selection used by this llms system):
+  - https://openai.github.io/openai-agents-python/
+  - https://openai.github.io/openai-agents-python/quickstart/
+  - https://openai.github.io/openai-agents-python/examples/
+  - https://openai.github.io/openai-agents-python/agents/
+  - https://openai.github.io/openai-agents-python/running_agents/
+  - https://openai.github.io/openai-agents-python/tools/
+  - https://openai.github.io/openai-agents-python/handoffs/
+  - https://openai.github.io/openai-agents-python/guardrails/
+  - https://openai.github.io/openai-agents-python/sessions/
+  - https://openai.github.io/openai-agents-python/results/
+  - https://openai.github.io/openai-agents-python/streaming/
+  - https://openai.github.io/openai-agents-python/repl/
+  - https://openai.github.io/openai-agents-python/mcp/
+  - https://openai.github.io/openai-agents-python/tracing/
+  - https://openai.github.io/openai-agents-python/context/
+  - https://openai.github.io/openai-agents-python/multi_agent/
+  - https://openai.github.io/openai-agents-python/usage/
+  - https://openai.github.io/openai-agents-python/models/
+  - https://openai.github.io/openai-agents-python/models/litellm/
+  - https://openai.github.io/openai-agents-python/config/
+  - https://openai.github.io/openai-agents-python/visualization/
+  - https://openai.github.io/openai-agents-python/release/
+  - https://openai.github.io/openai-agents-python/voice/quickstart/
+  - https://openai.github.io/openai-agents-python/voice/pipeline/
+  - https://openai.github.io/openai-agents-python/voice/tracing/
+  - https://openai.github.io/openai-agents-python/realtime/quickstart/
+  - https://openai.github.io/openai-agents-python/realtime/guide/
+- API reference pages are present under https://openai.github.io/openai-agents-python/ref/ (not exhaustively indexed here).
+
+Pages discovered (TypeScript docs content; English)
+- Core guides:
+  - https://openai.github.io/openai-agents-js/
+  - https://openai.github.io/openai-agents-js/guides/quickstart
+  - https://openai.github.io/openai-agents-js/guides/agents
+  - https://openai.github.io/openai-agents-js/guides/running-agents
+  - https://openai.github.io/openai-agents-js/guides/results
+  - https://openai.github.io/openai-agents-js/guides/tools
+  - https://openai.github.io/openai-agents-js/guides/multi-agent
+  - https://openai.github.io/openai-agents-js/guides/handoffs
+  - https://openai.github.io/openai-agents-js/guides/context
+  - https://openai.github.io/openai-agents-js/guides/sessions
+  - https://openai.github.io/openai-agents-js/guides/models
+  - https://openai.github.io/openai-agents-js/guides/guardrails
+  - https://openai.github.io/openai-agents-js/guides/streaming
+  - https://openai.github.io/openai-agents-js/guides/human-in-the-loop
+  - https://openai.github.io/openai-agents-js/guides/mcp
+  - https://openai.github.io/openai-agents-js/guides/tracing
+  - https://openai.github.io/openai-agents-js/guides/config
+  - https://openai.github.io/openai-agents-js/guides/troubleshooting
+  - https://openai.github.io/openai-agents-js/guides/release
+  - https://openai.github.io/openai-agents-js/guides/voice-agents
+  - https://openai.github.io/openai-agents-js/guides/voice-agents/quickstart
+  - https://openai.github.io/openai-agents-js/guides/voice-agents/build
+  - https://openai.github.io/openai-agents-js/guides/voice-agents/transport
+- Extensions pages:
+  - https://openai.github.io/openai-agents-js/extensions/ai-sdk
+  - https://openai.github.io/openai-agents-js/extensions/twilio
+  - https://openai.github.io/openai-agents-js/extensions/cloudflare
+- TypeDoc reference is extensive under https://openai.github.io/openai-agents-js/openai/ (only a curated subset was used for “KEY APIS” links).
+
+New files generated
+- Root: llms.txt, llms-full.txt
+- Folder: llms/ (feature files, README, changelog)
+
+Deviations from the originally requested structure
+- Added extra feature files because docs nav includes distinct sections not covered by the required list:
+  - llms/24-context.txt
+  - llms/25-multi-agent-orchestration.txt
+  - llms/26-config.txt
+  - llms/27-usage-metrics.txt
+  - llms/28-repl.txt
+  - llms/29-visualization.txt
+  - llms/30-human-in-the-loop.txt
+  - llms/31-release.txt
+  - llms/32-troubleshooting.txt
+
+NEEDS_VERIFICATION items (content gaps)
+- TypeScript LiteLLM integration: no dedicated TS guide page found; see llms/19-litellm.txt and llms/27-usage-metrics.txt.

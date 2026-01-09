@@ -1,0 +1,42 @@
+OVERVIEW
+The OpenAI Agents SDK is a lightweight, production-focused set of primitives for building agentic applications: defining “Agents” (LLMs with instructions/tools), running them via a Runner loop (tools + handoffs), validating via guardrails, persisting multi-turn memory via sessions, and observing behavior via tracing.
+
+CANONICAL LINKS
+- Python docs: https://openai.github.io/openai-agents-python/
+- TS docs: https://openai.github.io/openai-agents-js/
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Repo examples:
+  - Python: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples
+  - TS: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples
+
+WHEN TO USE
+- You want an app-level “agent loop” that can call tools, delegate via handoffs, and return a structured result.
+- You need built-in tracing/observability for tool calls, handoffs, and LLM generations.
+- You want first-class multi-turn memory (sessions) rather than manually stitching history.
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- “Agents”
+- “Handoffs”
+- “Guardrails”
+- “Sessions”
+- “Tracing”
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- Python: `Agent`, `Runner` — https://openai.github.io/openai-agents-python/
+- TS: `Agent`, `Runner`, `run` — https://openai.github.io/openai-agents-js/guides/quickstart
+
+COMMON PATTERNS
+- Start with a single Agent + Runner; add tools as needed; only add handoffs once specialization is needed.
+- Use sessions for multi-turn apps (chat, assistants) instead of manual history wiring.
+- Use tracing to debug “why did it call that tool / handoff” and to monitor production behavior.
+
+PITFALLS / GOTCHAS
+- Ensure you understand “local context” vs “LLM-visible context” (see llms/24-context.txt).
+- Guardrails are only applied at the first/last agent positions as described in the guardrails guides (see llms/14-guardrails.txt).
+
+EXAMPLE POINTERS
+- Python examples root: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples
+- TS examples root: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples
+
+NEEDS VERIFICATION (only if applicable)
+- None.

@@ -1,0 +1,37 @@
+MULTI-AGENT ORCHESTRATION
+The docs describe two broad approaches: letting the LLM orchestrate (planning, tools, handoffs) vs orchestrating via code (structured outputs, deterministic chains, loops, parallelism). This page is about system design patterns rather than specific APIs.
+
+CANONICAL LINKS
+- Python docs: https://openai.github.io/openai-agents-python/multi_agent/
+- TS docs: https://openai.github.io/openai-agents-js/guides/multi-agent
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Repo examples:
+  - Python patterns: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/agent_patterns
+  - TS patterns: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/agent-patterns
+
+WHEN TO USE
+- You’re designing a multi-agent system and deciding between manager vs handoffs vs code-driven flow.
+- You want to make workflows more deterministic for cost/latency/reliability.
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- “Orchestrating via LLM”
+- “Orchestrating via code”
+- “Manager (agents as tools)”
+- “Handoffs”
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- No dedicated new APIs beyond core Agent/Runner/Tools/Handoffs; see llms/10-agents.txt and llms/11-runner-running-agents.txt.
+
+COMMON PATTERNS
+- LLM orchestrates: invest in good prompts, monitor and iterate, use specialized agents (docs list tactics).
+- Code orchestrates: structured outputs to classify/route; chain agents; loop with evaluator; run in parallel (`asyncio.gather` / `Promise.all`).
+
+PITFALLS / GOTCHAS
+- If determinism matters, rely more on code orchestration and structured outputs rather than open-ended agent planning.
+
+EXAMPLE POINTERS
+- Python agent patterns: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/agent_patterns
+- TS agent patterns: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/agent-patterns
+
+NEEDS VERIFICATION (only if applicable)
+- None.

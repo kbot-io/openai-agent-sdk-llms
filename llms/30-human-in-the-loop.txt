@@ -1,0 +1,37 @@
+HUMAN-IN-THE-LOOP (APPROVALS / INTERRUPTIONS) — TYPESCRIPT
+The TypeScript SDK documents a built-in “human in the loop” flow for tool approvals: a run can interrupt when a tool requires approval, returning `interruptions` and a serializable `state` that can be approved/rejected and used to resume the run later.
+
+CANONICAL LINKS
+- Python docs: (no dedicated HITL guide page; Python docs mention approvals in MCP/hosted tools and realtime contexts)
+- TS docs: https://openai.github.io/openai-agents-js/guides/human-in-the-loop
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Repo examples:
+  - TS HITL example script: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/agent-patterns
+
+WHEN TO USE
+- You must gate sensitive tool calls behind a human approval step.
+- You need resumable runs that can pause for long periods (store serialized state).
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- “Approval requests”
+- `needsApproval`
+- `interruptions`
+- `ToolApprovalItem`
+- `RunState.fromString(...)`
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- TS: `RunState` and resume flow (documented in running agents + HITL guide) — https://openai.github.io/openai-agents-js/guides/human-in-the-loop
+- TS: `RunToolApprovalItem` (results guide lists item types) — https://openai.github.io/openai-agents-js/guides/results
+
+COMMON PATTERNS
+- On interruption: present a human decision UI; call `state.approve(interruption)` or `state.reject(interruption)`; then re-run with `runner.run(agent, state)`.
+- Serialize/deserialize `state` to persist pending approvals across process restarts (TS HITL guide describes `JSON.stringify(result.state)` and `RunState.fromString`).
+
+PITFALLS / GOTCHAS
+- TS guide recommends versioning/branching logic if you store serialized states for long periods while changing agent definitions.
+
+EXAMPLE POINTERS
+- TS agent patterns (includes HITL examples): https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/agent-patterns
+
+NEEDS VERIFICATION (only if applicable)
+- Python parity: approvals exist in Python MCP/hosted tools docs but there is no dedicated “human in the loop” narrative page in the Python docs nav. If you need a Python-centric HITL file, consider adding one after confirming official guidance within the canonical sources.

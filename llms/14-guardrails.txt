@@ -1,0 +1,41 @@
+GUARDRAILS
+Guardrails validate or transform agent inputs/outputs and can halt execution by triggering “tripwires”. The docs describe input guardrails (run on initial user input) and output guardrails (run on final output), plus parallel vs blocking execution behavior for input guardrails.
+
+CANONICAL LINKS
+- Python docs: https://openai.github.io/openai-agents-python/guardrails/
+- TS docs: https://openai.github.io/openai-agents-js/guides/guardrails
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Repo examples:
+  - Python patterns: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/agent_patterns
+  - TS guardrails: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/guardrails
+
+WHEN TO USE
+- You want to block or validate inputs before running expensive agents.
+- You want to validate or transform outputs before returning them to users.
+- You need safety checks alongside tool use.
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- “Input guardrails”
+- “Output guardrails”
+- “Execution modes” / `run_in_parallel` (Python) / `runInParallel` (TS)
+- “Tripwires”
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- Python: `GuardrailFunctionOutput`, `InputGuardrailTripwireTriggered`, `OutputGuardrailTripwireTriggered`, `input_guardrail`, `output_guardrail` — https://openai.github.io/openai-agents-python/guardrails/
+- TS: `GuardrailFunctionOutput` — https://openai.github.io/openai-agents-js/openai/agents/interfaces/guardrailfunctionoutput
+- TS: `InputGuardrailTripwireTriggered`, `OutputGuardrailTripwireTriggered` — https://openai.github.io/openai-agents-js/guides/guardrails
+
+COMMON PATTERNS
+- Use a small/fast guardrail agent to classify requests; tripwire to block disallowed requests.
+- Run input guardrails in blocking mode when you must prevent tool side-effects or token spend.
+
+PITFALLS / GOTCHAS
+- Both docs note that input guardrails are intended for user input and only run if the agent is the first agent; output guardrails only run if the agent is the last agent.
+- Python realtime agents document different guardrail behavior (events instead of exceptions); see llms/23-voice-realtime.txt.
+
+EXAMPLE POINTERS
+- TS guardrail examples: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/guardrails
+- Python “streaming guardrails” patterns (category list): https://openai.github.io/openai-agents-python/examples/
+
+NEEDS VERIFICATION (only if applicable)
+- None.

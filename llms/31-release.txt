@@ -1,0 +1,35 @@
+RELEASE / VERSIONING
+Both repos document a semver-like scheme `0.Y.Z` with guidance on what constitutes minor vs patch increments. The TS repo additionally points to per-package changelogs.
+
+CANONICAL LINKS
+- Python docs: https://openai.github.io/openai-agents-python/release/
+- TS docs: https://openai.github.io/openai-agents-js/guides/release
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Repo changelogs (TS):
+  - https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/packages
+
+WHEN TO USE
+- You need to understand breaking-change policy and version pinning.
+- You need to locate changelogs per package (TS).
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- `0.Y.Z`
+- “Minor (`Y`) versions”
+- “Patch (`Z`) versions”
+- “Breaking change changelog” (Python page contains entries)
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- None.
+
+COMMON PATTERNS
+- Pin versions if you need to avoid breaking changes (docs recommend pinning to `0.0.x` if you don’t want breaking changes).
+- Track sub-package changelogs in the TS repo if a behavior change appears (TS release page).
+
+PITFALLS / GOTCHAS
+- Beta features may change more frequently; check release notes for breaking-change entries (Python).
+
+EXAMPLE POINTERS
+- TS package changelogs live under `packages/*/CHANGELOG.md`: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/packages
+
+NEEDS VERIFICATION (only if applicable)
+- None.

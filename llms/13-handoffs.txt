@@ -1,0 +1,45 @@
+HANDOFFS
+Handoffs allow one agent to delegate a task/conversation to another agent. In both SDKs, handoffs are represented to the LLM as tools (e.g., `transfer_to_<agent_name>`), and can be customized via a helper (`handoff()` in Python/TS) with options for tool naming, descriptions, input schemas, callbacks, and history filtering.
+
+CANONICAL LINKS
+- Python docs: https://openai.github.io/openai-agents-python/handoffs/
+- TS docs: https://openai.github.io/openai-agents-js/guides/handoffs
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Repo examples:
+  - Python handoffs: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/handoffs
+  - TS handoffs: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/handoffs
+
+WHEN TO USE
+- You want a specialist agent to “take over” after triage.
+- You want modular prompts and clearer responsibility boundaries per agent.
+- You need to filter or transform history passed to the next agent.
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- “Handoffs are represented as tools to the LLM.”
+- `handoff()` / `handoff`
+- “Handoff inputs”
+- “Input filters”
+- “Recommended prompts”
+- `RECOMMENDED_PROMPT_PREFIX`
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- Python: `handoff`, `Handoff`, `HandoffInputData` — https://openai.github.io/openai-agents-python/handoffs/
+- Python: `agents.extensions.handoff_filters` — https://openai.github.io/openai-agents-python/handoffs/
+- Python: `agents.extensions.handoff_prompt.RECOMMENDED_PROMPT_PREFIX` — https://openai.github.io/openai-agents-python/handoffs/
+- TS: `handoff` — https://openai.github.io/openai-agents-js/openai/agents/functions/handoff/
+- TS: `Handoff` — https://openai.github.io/openai-agents-js/openai/agents/classes/handoff/
+
+COMMON PATTERNS
+- Triage agent with `handoffs=[...]` to route to specialists.
+- Use `inputType` / `input_type` to collect structured metadata at handoff time (e.g., escalation reason).
+- Apply input filters to remove tool calls or other clutter from history before handing off.
+
+PITFALLS / GOTCHAS
+- Python documents a default handoff history “nesting” behavior and ways to override it (handoff filters and RunConfig options).
+
+EXAMPLE POINTERS
+- Python handoff filtering examples: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/handoffs
+- TS handoff examples: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/handoffs
+
+NEEDS VERIFICATION (only if applicable)
+- None.

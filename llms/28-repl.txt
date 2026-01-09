@@ -1,0 +1,30 @@
+REPL UTILITY (PYTHON)
+The Python SDK includes a REPL helper `run_demo_loop` for interactive terminal testing. It prompts for user input in a loop, keeps conversation history between turns, and streams output by default.
+
+CANONICAL LINKS
+- Python docs: https://openai.github.io/openai-agents-python/repl/
+- TS docs: (no equivalent REPL guide page found)
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Repo examples: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples
+
+WHEN TO USE
+- Quick interactive testing of prompts/tools/handoffs without building a UI.
+- Debugging an agent workflow in a fast feedback loop.
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- `run_demo_loop`
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- Python: `run_demo_loop` — https://openai.github.io/openai-agents-python/repl/
+
+COMMON PATTERNS
+- Create an Agent and pass it to `run_demo_loop(agent)` to iterate quickly on instructions/tools.
+
+PITFALLS / GOTCHAS
+- The docs mention streaming output by default; plan your terminal/UI accordingly.
+
+EXAMPLE POINTERS
+- Python examples root: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples
+
+NEEDS VERIFICATION (only if applicable)
+- None.

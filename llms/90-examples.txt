@@ -1,0 +1,54 @@
+EXAMPLES (REPO POINTERS)
+Both repos include many runnable examples. This file gives high-signal pointers by feature area. Prefer Python examples for breadth; use TS examples for parity and environment-specific demos (Next.js, browser realtime, etc.).
+
+CANONICAL LINKS
+- Python docs examples index: https://openai.github.io/openai-agents-python/examples/
+- Python repo examples: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples
+- TS repo examples: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples
+
+WHEN TO USE
+- You want runnable reference implementations, not just API docs.
+- You need end-to-end patterns: chat loops, streaming UIs, realtime voice, MCP, memory backends.
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- “Examples” (Python docs page)
+- Example categories (Python docs page headings)
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- None (examples are usage-oriented; APIs are covered in feature files).
+
+COMMON PATTERNS
+- Start with `basic/` and `agent_patterns/` (Python) or `examples/docs/` and `examples/agent-patterns/` (TS).
+- Use “docs examples” folders when you want code that aligns 1:1 with a docs page.
+
+PITFALLS / GOTCHAS
+- Examples evolve; prefer linking to folders (or pin to commit hashes, as done here) for stable references.
+
+EXAMPLE POINTERS
+- Python
+  - Basics: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/basic
+  - Agent patterns: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/agent_patterns
+  - Tools: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/tools
+  - Handoffs: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/handoffs
+  - Memory: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/memory
+  - MCP: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/mcp
+  - Hosted MCP: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/hosted_mcp
+  - Model providers: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/model_providers
+  - Voice: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/voice
+  - Realtime: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/realtime
+  - Research bot: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/research_bot
+
+- TypeScript
+  - Basics: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/basic
+  - Docs examples (mapped to guides): https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs
+  - Agent patterns: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/agent-patterns
+  - MCP: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/mcp
+  - Memory: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/memory
+  - Realtime demos: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/realtime-demo
+  - Realtime Next.js: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/realtime-next
+  - Realtime Twilio: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/realtime-twilio
+  - Realtime Twilio SIP: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/realtime-twilio-sip
+  - Connectors: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/connectors
+
+NEEDS VERIFICATION (only if applicable)
+- None.

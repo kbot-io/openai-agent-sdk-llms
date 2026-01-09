@@ -1,0 +1,41 @@
+TRACING / OBSERVABILITY
+Tracing records what happened during a run (LLM generations, tool calls, handoffs, guardrails, and custom events). Both SDKs define “traces” and “spans”, enable tracing by default, and document how to disable tracing and control sensitive data inclusion.
+
+CANONICAL LINKS
+- Python docs: https://openai.github.io/openai-agents-python/tracing/
+- TS docs: https://openai.github.io/openai-agents-js/guides/tracing
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Repo examples:
+  - Python tracing refs live in docs and code; start with tracing guide above.
+  - TS tracing examples: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/tracing
+
+WHEN TO USE
+- Debugging: understand why a tool/handoff occurred; inspect intermediate generations and tool outputs.
+- Production monitoring: record execution graphs and metadata.
+- Custom backends: export traces/spans to alternative destinations (where documented).
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- “Traces and spans”
+- `OPENAI_AGENTS_DISABLE_TRACING=1`
+- `trace_include_sensitive_data` (Python) / `traceIncludeSensitiveData` (TS)
+- “Custom tracing processors”
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- Python: `trace`, `TraceProvider`, `BatchTraceProcessor`, `add_trace_processor`, `set_trace_processors` — https://openai.github.io/openai-agents-python/tracing/
+- TS: `withTrace`, `TraceProvider`, `BatchTraceProcessor`, `addTraceProcessor`, `setTraceProcessors`, `getGlobalTraceProvider` — https://openai.github.io/openai-agents-js/guides/tracing
+
+COMMON PATTERNS
+- Wrap multiple `Runner.run(...)` calls inside one trace (`trace(...)` / `withTrace(...)`) to group them.
+- Attach metadata / group IDs to connect related runs (conversation/thread tracking).
+- Disable sensitive capture for LLM/tool inputs/outputs when needed (docs describe separate controls).
+
+PITFALLS / GOTCHAS
+- Both docs note tracing can be unavailable under certain policies (ZDR) and show ways to disable tracing.
+- TS docs describe environments where background export loops differ (browser/Workers); follow TS tracing guide for flushing/forceFlush patterns.
+
+EXAMPLE POINTERS
+- TS Cloudflare Worker trace flushing example: https://openai.github.io/openai-agents-js/guides/tracing
+- TS tracing examples folder: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/tracing
+
+NEEDS VERIFICATION (only if applicable)
+- None.

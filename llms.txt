@@ -1,0 +1,65 @@
+OpenAI Agents SDK (Python + TypeScript) — llms.txt index
+
+Canonical sources (only):
+- Python docs: https://openai.github.io/openai-agents-python/
+- TypeScript docs: https://openai.github.io/openai-agents-js/
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Python repo: https://github.com/openai/openai-agents-python
+- TypeScript repo: https://github.com/openai/openai-agents-js
+
+What this SDK is (high signal)
+- A small set of primitives for building “agentic” apps: Agent + Runner, Tools, Handoffs, Guardrails, Sessions, Tracing.
+- Python docs are generally more expansive; use TS docs for parity and API surface in TypeDoc.
+- Prefer reading the feature files under ./llms/ for retrieval-ready summaries + canonical pointers.
+
+Recommended reading order
+1) llms/00-overview.txt
+2) llms/01-quickstart-python.txt
+3) llms/02-quickstart-typescript.txt
+4) llms/03-installation-auth.txt
+5) llms/10-agents.txt
+6) llms/11-runner-running-agents.txt
+7) llms/12-tools.txt
+8) llms/13-handoffs.txt
+9) llms/14-guardrails.txt
+10) llms/15-sessions.txt
+11) llms/20-results.txt
+12) llms/21-streaming.txt
+13) llms/16-tracing.txt
+14) llms/17-models.txt
+15) llms/19-litellm.txt
+16) llms/18-mcp.txt
+17) llms/22-extensions.txt
+18) llms/23-voice-realtime.txt
+19) llms/90-examples.txt
+20) llms/99-changelog.txt
+
+Highest-value canonical links
+- Python docs home: https://openai.github.io/openai-agents-python/
+- Python quickstart: https://openai.github.io/openai-agents-python/quickstart/
+- Python “Agents”: https://openai.github.io/openai-agents-python/agents/
+- Python “Running agents”: https://openai.github.io/openai-agents-python/running_agents/
+- Python “Tools”: https://openai.github.io/openai-agents-python/tools/
+- Python “Handoffs”: https://openai.github.io/openai-agents-python/handoffs/
+- Python “Guardrails”: https://openai.github.io/openai-agents-python/guardrails/
+- Python “Sessions”: https://openai.github.io/openai-agents-python/sessions/
+- Python “Tracing”: https://openai.github.io/openai-agents-python/tracing/
+- Python “Models”: https://openai.github.io/openai-agents-python/models/
+- Python “MCP”: https://openai.github.io/openai-agents-python/mcp/
+- Python “Voice agents”: https://openai.github.io/openai-agents-python/voice/quickstart/
+- Python “Realtime agents”: https://openai.github.io/openai-agents-python/realtime/quickstart/
+
+- TypeScript docs home: https://openai.github.io/openai-agents-js/
+- TS quickstart: https://openai.github.io/openai-agents-js/guides/quickstart
+- TS “Agents”: https://openai.github.io/openai-agents-js/guides/agents
+- TS “Running agents”: https://openai.github.io/openai-agents-js/guides/running-agents
+- TS “Tools”: https://openai.github.io/openai-agents-js/guides/tools
+- TS “Handoffs”: https://openai.github.io/openai-agents-js/guides/handoffs
+- TS “Guardrails”: https://openai.github.io/openai-agents-js/guides/guardrails
+- TS “Sessions”: https://openai.github.io/openai-agents-js/guides/sessions
+- TS “Tracing”: https://openai.github.io/openai-agents-js/guides/tracing
+- TS “Models”: https://openai.github.io/openai-agents-js/guides/models
+- TS “MCP”: https://openai.github.io/openai-agents-js/guides/mcp
+- TS “Voice agents”: https://openai.github.io/openai-agents-js/guides/voice-agents
+
+- Platform “Agents SDK” guide: https://platform.openai.com/docs/guides/agents-sdk

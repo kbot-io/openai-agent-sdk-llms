@@ -1,0 +1,189 @@
+OpenAI Agents SDK (Python + TypeScript) — llms-full index
+
+Canonical sources (only):
+- Python docs: https://openai.github.io/openai-agents-python/
+- TypeScript docs: https://openai.github.io/openai-agents-js/
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Python repo: https://github.com/openai/openai-agents-python
+- TypeScript repo: https://github.com/openai/openai-agents-js
+
+Project summary (high signal)
+- The SDK provides a built-in agent loop (tools + handoffs + guardrails + results), plus sessions (memory) and tracing.
+- Python docs are the most complete narrative reference; JS docs add parity notes and TypeDoc API surfaces.
+- This repository’s llms/ files are retrieval-first: link-first, skimmable, minimal assumptions; anything uncertain is marked NEEDS_VERIFICATION.
+
+Recommended reading order (same as llms.txt)
+1) llms/00-overview.txt
+2) llms/01-quickstart-python.txt
+3) llms/02-quickstart-typescript.txt
+4) llms/03-installation-auth.txt
+5) llms/10-agents.txt
+6) llms/11-runner-running-agents.txt
+7) llms/12-tools.txt
+8) llms/13-handoffs.txt
+9) llms/14-guardrails.txt
+10) llms/15-sessions.txt
+11) llms/20-results.txt
+12) llms/21-streaming.txt
+13) llms/16-tracing.txt
+14) llms/17-models.txt
+15) llms/19-litellm.txt
+16) llms/18-mcp.txt
+17) llms/22-extensions.txt
+18) llms/23-voice-realtime.txt
+19) llms/24-context.txt
+20) llms/25-multi-agent-orchestration.txt
+21) llms/26-config.txt
+22) llms/27-usage-metrics.txt
+23) llms/28-repl.txt
+24) llms/29-visualization.txt
+25) llms/30-human-in-the-loop.txt
+26) llms/31-release.txt
+27) llms/32-troubleshooting.txt
+28) llms/90-examples.txt
+29) llms/99-changelog.txt
+
+TOC (files in ./llms/)
+- llms/00-overview.txt
+- llms/01-quickstart-python.txt
+- llms/02-quickstart-typescript.txt
+- llms/03-installation-auth.txt
+- llms/10-agents.txt
+- llms/11-runner-running-agents.txt
+- llms/12-tools.txt
+- llms/13-handoffs.txt
+- llms/14-guardrails.txt
+- llms/15-sessions.txt
+- llms/16-tracing.txt
+- llms/17-models.txt
+- llms/18-mcp.txt
+- llms/19-litellm.txt
+- llms/20-results.txt
+- llms/21-streaming.txt
+- llms/22-extensions.txt
+- llms/23-voice-realtime.txt
+- llms/24-context.txt
+- llms/25-multi-agent-orchestration.txt
+- llms/26-config.txt
+- llms/27-usage-metrics.txt
+- llms/28-repl.txt
+- llms/29-visualization.txt
+- llms/30-human-in-the-loop.txt
+- llms/31-release.txt
+- llms/32-troubleshooting.txt
+- llms/90-examples.txt
+- llms/99-changelog.txt
+
+Per-file abstracts (readable without opening each file)
+
+llms/00-overview.txt
+- What the Agents SDK is (primitives + design intent).
+- Where to start and how the concepts fit together.
+- Primary canonical docs entrypoints (Python-first).
+
+llms/01-quickstart-python.txt
+- Minimal Python install + first run.
+- Where “Agent”, “Runner”, handoffs, guardrails, tracing first appear.
+- Next best docs pages after the quickstart.
+
+llms/02-quickstart-typescript.txt
+- Minimal TS install + first run.
+- The `run()` utility vs creating a `Runner`.
+- Where config helpers (API key, tracing export key) fit.
+
+llms/03-installation-auth.txt
+- Installation and authentication knobs across both SDKs.
+- Environment variables and programmatic key configuration (where documented).
+
+llms/10-agents.txt
+- Defining Agents: instructions, models, tools, output types, hooks, cloning.
+- Tool-use behavior knobs (auto/required/none + stop behaviors) where documented.
+
+llms/11-runner-running-agents.txt
+- Runner semantics: run loop, max turns, switching agents via handoff, tool execution.
+- RunConfig/RunOptions knobs and error model (where documented).
+
+llms/12-tools.txt
+- Hosted tools vs function tools vs “agents as tools” vs MCP tools.
+- Tool schema/validation (Python via signature/docstrings; TS via Zod/JSON schema).
+
+llms/13-handoffs.txt
+- Handoffs as tools, `handoff()` helper, input schemas, input filters.
+- History nesting behavior (Python) and prompt guidance (recommended prefix).
+
+llms/14-guardrails.txt
+- Input/output guardrails, tripwires, execution modes (parallel vs blocking).
+- Error behavior differences (text agents vs realtime agents in Python).
+
+llms/15-sessions.txt
+- Session-backed memory: before/after run behavior and CRUD operations.
+- Built-in implementations (Python: SQLite/SQLAlchemy/Encrypted/Conversations; TS: Conversations/Memory + compaction wrapper).
+
+llms/16-tracing.txt
+- Traces/spans, defaults, disabling tracing, sensitive data controls.
+- Custom processors/export loop notes (especially TS/browser/Workers).
+
+llms/17-models.txt
+- Default model behavior, OpenAI Responses vs Chat Completions model shapes.
+- Model settings, custom providers/clients, runner-level override patterns.
+
+llms/18-mcp.txt
+- Hosted MCP tools vs locally-managed MCP servers/transports.
+- Tool list caching and filtering patterns.
+
+llms/19-litellm.txt
+- Python LiteLLM integration: install extra, model adapter, usage tracking notes.
+- TS parity: currently no LiteLLM-specific guide found (see NEEDS_VERIFICATION).
+
+llms/20-results.txt
+- `RunResult` / streaming result shape, final output typing, items emitted by runs.
+- How to carry history forward (`to_input_list` / `history` patterns).
+
+llms/21-streaming.txt
+- Event stream types and what they mean.
+- Token-level vs item-level event handling patterns.
+
+llms/22-extensions.txt
+- Python extensions: handoff filters + recommended prompt prefix utilities + memory/visualization-related refs.
+- TS extensions: AI SDK, Twilio, Cloudflare integrations (high-level).
+
+llms/23-voice-realtime.txt
+- Python voice pipeline (STT -> workflow -> TTS) vs Python realtime agents (persistent session + event loop).
+- TS voice agents (RealtimeAgent/RealtimeSession + transport layers).
+
+llms/24-context.txt
+- Local context vs LLM-visible context; dependency injection patterns.
+- Tool-level metadata context objects (Python ToolContext).
+
+llms/25-multi-agent-orchestration.txt
+- “LLM orchestrates” vs “code orchestrates” patterns; where to put determinism.
+
+llms/26-config.txt
+- Key config entrypoints: API keys, clients, choosing API mode, tracing keys, logging.
+
+llms/27-usage-metrics.txt
+- Usage metrics data (requests/tokens), where it lives, and per-request breakdown.
+- LiteLLM include_usage note (Python).
+
+llms/28-repl.txt
+- Python `run_demo_loop` REPL helper for fast iteration.
+
+llms/29-visualization.txt
+- Python graph visualization for agent/tool/handoff/MCP structure.
+
+llms/30-human-in-the-loop.txt
+- Tool approvals/interruptions in TS; resumable `RunState` and serialization notes.
+- Related “requires approval” surfaces referenced by results/streaming.
+
+llms/31-release.txt
+- Versioning rules (0.Y.Z) and where changelogs live (TS packages).
+
+llms/32-troubleshooting.txt
+- Supported runtimes + limitations notes (TS).
+- Debug logging knobs (TS + Python).
+
+llms/90-examples.txt
+- Curated pointers into both repos’ examples directories by feature.
+
+llms/99-changelog.txt
+- Generation log, sources, repo commit hashes, discovered pages list, and verification gaps.

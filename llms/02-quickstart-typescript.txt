@@ -1,0 +1,37 @@
+TYPESCRIPT QUICKSTART
+The TypeScript quickstart shows how to install `@openai/agents`, set `OPENAI_API_KEY` (or set it programmatically), define an `Agent`, run it via `run(agent, input)` (or `Runner.run(...)`), and read `result.finalOutput`.
+
+CANONICAL LINKS
+- Python docs: https://openai.github.io/openai-agents-python/quickstart/ (for conceptual parity)
+- TS docs: https://openai.github.io/openai-agents-js/guides/quickstart
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Repo examples:
+  - TS quickstart examples: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/quickstart
+
+WHEN TO USE
+- First time setup for the TypeScript SDK.
+- You want a minimal end-to-end run with `run()` and a `RunResult`/`StreamedRunResult`.
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- “Project Setup”
+- “Run your first agent”
+- “Give your agent tools”
+- “Define your handoffs”
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- `Agent` — https://openai.github.io/openai-agents-js/guides/quickstart
+- `run` — https://openai.github.io/openai-agents-js/openai/agents/functions/run/
+- `tool` — https://openai.github.io/openai-agents-js/openai/agents/functions/tool/
+
+COMMON PATTERNS
+- Define tools with `tool({ name, description, parameters, execute })` and attach via `tools: [...]`.
+- Use `Agent.create(...)` when you want output typing to account for handoffs (see results guide).
+
+PITFALLS / GOTCHAS
+- The config guide documents setting API keys programmatically; avoid hardcoding keys in source.
+
+EXAMPLE POINTERS
+- Docs-driven TS examples: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs
+
+NEEDS VERIFICATION (only if applicable)
+- None.

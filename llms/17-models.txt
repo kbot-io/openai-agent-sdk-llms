@@ -1,0 +1,42 @@
+MODELS / PROVIDERS
+Agents ultimately call an LLM. The SDK abstracts model calls behind model interfaces/providers and documents default model behavior, model settings, and how to switch between OpenAI API shapes and/or custom providers.
+
+CANONICAL LINKS
+- Python docs: https://openai.github.io/openai-agents-python/models/
+- TS docs: https://openai.github.io/openai-agents-js/guides/models
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Repo examples:
+  - Python model providers: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/model_providers
+  - TS model providers: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/model-providers
+
+WHEN TO USE
+- You need to select a model per agent or set a default model for a workflow.
+- You need to customize model parameters (temperature/top_p/etc.) or provider-specific knobs (where supported).
+- You need a custom model provider or OpenAI-compatible client configuration.
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- `Model` / `ModelProvider`
+- `ModelSettings` / `modelSettings`
+- `OPENAI_DEFAULT_MODEL`
+- “Responses API” / “Chat Completions API” (as described by the SDK docs)
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- Python: `OpenAIResponsesModel`, `OpenAIChatCompletionsModel` — https://openai.github.io/openai-agents-python/models/
+- Python: `ModelProvider`, `Model`, `ModelSettings` — https://openai.github.io/openai-agents-python/models/
+- TS: `Model`, `ModelProvider`, `ModelSettings` — https://openai.github.io/openai-agents-js/guides/models
+- TS: `setOpenAIAPI`, `setDefaultModelProvider`, `getDefaultModelSettings` — https://openai.github.io/openai-agents-js/guides/models
+
+COMMON PATTERNS
+- Set defaults via environment variable (`OPENAI_DEFAULT_MODEL`) or runner-level config to avoid repeating model names.
+- Use runner-level model settings to enforce global constraints; override per agent only when needed.
+- Keep a single “model shape” per workflow when possible (Python docs call out differences between shapes/tools).
+
+PITFALLS / GOTCHAS
+- Non-OpenAI providers may not support all features described for OpenAI-hosted tools or structured outputs (Python docs discuss limitations and mitigations).
+
+EXAMPLE POINTERS
+- Python custom provider examples: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/model_providers
+- TS model settings examples: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/models
+
+NEEDS VERIFICATION (only if applicable)
+- None.

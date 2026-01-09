@@ -1,0 +1,46 @@
+MCP (MODEL CONTEXT PROTOCOL)
+MCP integrates external tool servers into agent workflows. Both SDKs document multiple ways to connect to MCP servers, including “hosted MCP tools” (model-side tool calls) and locally-managed connections (Streamable HTTP and stdio), plus caching and filtering of tool lists.
+
+CANONICAL LINKS
+- Python docs: https://openai.github.io/openai-agents-python/mcp/
+- TS docs: https://openai.github.io/openai-agents-js/guides/mcp
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Repo examples:
+  - Python MCP: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/mcp
+  - Python hosted MCP: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/hosted_mcp
+  - TS MCP: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/mcp
+  - TS connectors (hosted MCP + connectors): https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/connectors
+
+WHEN TO USE
+- You want to expose a set of tools from an external server/process to an agent.
+- You want a standard mechanism to connect tools across transports (hosted, HTTP, stdio).
+- You need tooling to filter or cache tool discovery for latency control.
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- “Hosted MCP server tools”
+- “Streamable HTTP MCP servers”
+- “HTTP with SSE MCP servers” (Python)
+- “Stdio MCP servers”
+- “Tool filtering”
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- Python: `HostedMCPTool`, `MCPServerStreamableHttp`, `MCPServerSse`, `MCPServerStdio` — https://openai.github.io/openai-agents-python/mcp/
+- Python: `create_static_tool_filter`, `ToolFilterContext` — https://openai.github.io/openai-agents-python/mcp/
+- TS: `hostedMcpTool`, `MCPServerStreamableHttp`, `MCPServerStdio`, `createMCPToolStaticFilter` — https://openai.github.io/openai-agents-js/guides/mcp
+
+COMMON PATTERNS
+- Hosted MCP: provide server label/URL in tool config; let the model list/call tools without a local callback.
+- Locally-managed servers: create a server instance and attach to the agent; enable tool list caching when the tool list is stable.
+- Apply tool filtering (allow/block lists) so agents only see relevant tools.
+
+PITFALLS / GOTCHAS
+- Tool list discovery can add latency; both SDKs document caching options and invalidation.
+- Hosted MCP can require approvals; TS guide describes HITL via interruptions; Python guide describes `require_approval` and callback patterns.
+
+EXAMPLE POINTERS
+- Python hosted MCP samples: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/hosted_mcp
+- Python MCP samples: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/mcp
+- TS MCP samples: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/mcp
+
+NEEDS VERIFICATION (only if applicable)
+- None.

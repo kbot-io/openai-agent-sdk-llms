@@ -1,0 +1,45 @@
+RUNNER / RUNNING AGENTS
+The Runner executes an agent workflow via an “agent loop”: call an agent’s model, inspect for final output vs tool calls vs handoff, execute tools or switch agents as needed, and stop when a final output is produced or a max-turn limit is exceeded.
+
+CANONICAL LINKS
+- Python docs: https://openai.github.io/openai-agents-python/running_agents/
+- TS docs: https://openai.github.io/openai-agents-js/guides/running-agents
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Repo examples:
+  - Python agent patterns: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/agent_patterns
+  - TS running agents: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/running-agents
+
+WHEN TO USE
+- You need to run an agent and get a structured result (final output + items + metadata).
+- You need run-level configuration (model override, tracing knobs, global guardrails, max turns).
+- You need streaming events while the run executes.
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- “The agent loop”
+- `max_turns` (Python) / `maxTurns` (TS)
+- “Run config”
+- “Exceptions”
+- “Server-managed conversations” (both docs mention server-side state options)
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- Python: `Runner.run`, `Runner.run_sync`, `Runner.run_streamed` — https://openai.github.io/openai-agents-python/running_agents/
+- Python: `RunConfig` — https://openai.github.io/openai-agents-python/running_agents/
+- TS: `Runner` — https://openai.github.io/openai-agents-js/openai/agents/classes/runner/
+- TS: `run` — https://openai.github.io/openai-agents-js/openai/agents/functions/run/
+- TS: `RunState` (used for resumable runs) — https://openai.github.io/openai-agents-js/guides/running-agents
+
+COMMON PATTERNS
+- Use `Runner.run_streamed` (Python) / `{ stream: true }` (TS) to drive UIs that need incremental updates.
+- Use a runner singleton in long-lived processes and reuse it across runs (TS guide recommends this).
+- Carry history forward via results utilities (see llms/20-results.txt) or sessions (see llms/15-sessions.txt).
+
+PITFALLS / GOTCHAS
+- `max_turns` / `maxTurns` is a safety limit; exceeding it raises an exception/error (documented in both SDKs).
+- In TS, interruptions / approvals can pause runs and require resuming from `result.state` (see llms/30-human-in-the-loop.txt).
+
+EXAMPLE POINTERS
+- Python streaming + loop patterns: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/agent_patterns
+- TS streamed patterns: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/agent-patterns
+
+NEEDS VERIFICATION (only if applicable)
+- None.

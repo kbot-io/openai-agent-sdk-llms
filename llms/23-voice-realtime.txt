@@ -1,0 +1,57 @@
+VOICE + REALTIME
+The Python docs cover two related but distinct “voice” capabilities: (1) Voice pipelines (speech-to-text -> workflow -> text-to-speech) via `VoicePipeline`, and (2) realtime agents via a persistent Realtime API session with event streaming and interruption handling. The TypeScript docs focus on “Voice Agents” built on `RealtimeAgent`/`RealtimeSession` and transport layers (WebRTC/WebSocket).
+
+CANONICAL LINKS
+- Python docs:
+  - Voice quickstart: https://openai.github.io/openai-agents-python/voice/quickstart/
+  - Voice pipeline: https://openai.github.io/openai-agents-python/voice/pipeline/
+  - Voice tracing: https://openai.github.io/openai-agents-python/voice/tracing/
+  - Realtime quickstart: https://openai.github.io/openai-agents-python/realtime/quickstart/
+  - Realtime guide: https://openai.github.io/openai-agents-python/realtime/guide/
+- TS docs:
+  - Voice agents overview: https://openai.github.io/openai-agents-js/guides/voice-agents
+  - Voice agents quickstart: https://openai.github.io/openai-agents-js/guides/voice-agents/quickstart
+  - Voice agents build: https://openai.github.io/openai-agents-js/guides/voice-agents/build
+  - Voice agents transport: https://openai.github.io/openai-agents-js/guides/voice-agents/transport
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Repo examples:
+  - Python voice: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/voice
+  - Python realtime: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/realtime
+  - TS voice agents docs examples: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/voice-agents
+  - TS realtime demos: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/realtime-demo
+
+WHEN TO USE
+- Voice pipeline (Python): you have audio input you can transcribe and you want to speak back the workflow output.
+- Realtime agents (Python): you want low-latency, persistent, interruption-capable voice conversations with event streaming.
+- Voice agents (TS): you want a client for Realtime API with WebRTC/WebSocket transport layers and a voice-first event model.
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- “VoicePipeline”
+- “StreamedAudioInput” / “AudioInput”
+- “RealtimeAgent” / “RealtimeRunner” / “RealtimeSession”
+- “audio_interrupted”
+- “Guardrails are debounced” (Python realtime guide)
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- Python voice: `VoicePipeline`, `SingleAgentVoiceWorkflow`, `VoicePipelineConfig`, `AudioInput`, `StreamedAudioInput` — https://openai.github.io/openai-agents-python/voice/pipeline/
+- Python realtime: `RealtimeAgent`, `RealtimeRunner`, `RealtimeSession` — https://openai.github.io/openai-agents-python/realtime/quickstart/
+- TS voice: `RealtimeAgent`, `RealtimeSession` — https://openai.github.io/openai-agents-js/guides/voice-agents/quickstart
+
+COMMON PATTERNS
+- Python voice: wrap an existing agent workflow inside `SingleAgentVoiceWorkflow` and run via `VoicePipeline`.
+- Python realtime: create a session, iterate over events, handle audio playback, and handle interruption events.
+- TS voice: connect a session (client-side WebRTC; server-side WebSocket) and handle streamed events for audio and tools/handoffs.
+
+PITFALLS / GOTCHAS
+- Python voice pipeline docs note that interruptions are not built-in for `StreamedAudioInput`; you must handle turn lifecycle events yourself if needed.
+- Python realtime agents are marked beta in the realtime quickstart/guide.
+
+EXAMPLE POINTERS
+- Python voice static demo: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/voice/static
+- Python voice streamed demo: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/voice/streamed
+- Python realtime CLI: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/realtime/cli
+- Python realtime Twilio: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/realtime/twilio
+- TS voice docs examples: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/voice-agents
+
+NEEDS VERIFICATION (only if applicable)
+- None.

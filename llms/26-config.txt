@@ -1,0 +1,40 @@
+CONFIGURATION (KEYS, CLIENTS, API MODE, LOGGING)
+Both SDKs document configuration for API keys/clients, choosing which OpenAI API shape is used by default, tracing settings/keys, and debug logging (including disabling sensitive data in logs).
+
+CANONICAL LINKS
+- Python docs: https://openai.github.io/openai-agents-python/config/
+- TS docs: https://openai.github.io/openai-agents-js/guides/config
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Repo examples:
+  - TS config examples: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/config
+
+WHEN TO USE
+- You need to configure API keys in non-standard environments.
+- You need to switch between Responses vs Chat Completions modes (as documented).
+- You need to control tracing export keys or disable tracing.
+- You need debug logs or want to disable logging sensitive data.
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- “API keys and clients”
+- “Tracing”
+- “Debug logging”
+- `OPENAI_AGENTS_DONT_LOG_MODEL_DATA=1`
+- `OPENAI_AGENTS_DONT_LOG_TOOL_DATA=1`
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- Python: `set_default_openai_key`, `set_default_openai_client`, `set_default_openai_api`, `set_tracing_export_api_key`, `set_tracing_disabled`, `enable_verbose_stdout_logging` — https://openai.github.io/openai-agents-python/config/
+- TS: `setDefaultOpenAIKey`, `setDefaultOpenAIClient`, `setOpenAIAPI`, `setTracingExportApiKey`, `setTracingDisabled`, `getLogger` — https://openai.github.io/openai-agents-js/guides/config
+
+COMMON PATTERNS
+- Provide keys via env vars in production; use setters only when env vars are not feasible (both docs describe defaults).
+- Keep tracing export key separate if needed (both docs include setter for tracing export).
+- Use debug namespaces / loggers to avoid noisy logs in production.
+
+PITFALLS / GOTCHAS
+- TS docs note key is read from `OPENAI_API_KEY` when first imported; order of imports and env var setup can matter.
+
+EXAMPLE POINTERS
+- TS config examples folder: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/config
+
+NEEDS VERIFICATION (only if applicable)
+- None.

@@ -1,0 +1,46 @@
+TOOLS
+Tools let agents take actions (fetch data, call external APIs, execute code, automate a computer). Both SDKs support function tools and “agents as tools”; both document hosted tools that are executed alongside the model when using OpenAI Responses-model support.
+
+CANONICAL LINKS
+- Python docs: https://openai.github.io/openai-agents-python/tools/
+- TS docs: https://openai.github.io/openai-agents-js/guides/tools
+- Platform guide: https://platform.openai.com/docs/guides/agents-sdk
+- Repo examples:
+  - Python tools examples: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/tools
+  - TS tools examples: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/tools
+
+WHEN TO USE
+- Your agent needs to retrieve information, call APIs, or take actions.
+- You want strict argument validation (Python schema generation, TS Zod/JSON schema).
+- You want “agents as tools” (manager pattern) instead of handing off control.
+
+KEY CONCEPTS / TERMS (exact doc wording)
+- “Hosted tools”
+- “Function tools”
+- “Agents as tools”
+- “Tool use behavior”
+- `function_tool` (Python) / `tool()` (TS)
+
+KEY APIS / CLASSES / FUNCTIONS (only if found in canonical sources)
+- Python: `function_tool`, `FunctionTool`, `ToolContext` — https://openai.github.io/openai-agents-python/tools/
+- Python hosted tools: `WebSearchTool`, `FileSearchTool`, `ComputerTool`, `CodeInterpreterTool`, `HostedMCPTool`, `ImageGenerationTool`, `LocalShellTool` — https://openai.github.io/openai-agents-python/tools/
+- TS: `tool` — https://openai.github.io/openai-agents-js/openai/agents/functions/tool/
+- TS hosted tool helpers: `webSearchTool`, `fileSearchTool`, `computerTool`, `shellTool`, `applyPatchTool`, `codeInterpreterTool`, `imageGenerationTool` — https://openai.github.io/openai-agents-js/guides/tools
+- TS: `Tool` (type alias referenced by the Agents guide) — https://openai.github.io/openai-agents-js/guides/agents
+
+COMMON PATTERNS
+- Keep tool descriptions short and explicit (what it does + when to use it).
+- Prefer strict schemas for reliability (TS: Zod strict by default; Python: type annotations + docstrings).
+- For manager-style multi-agent: expose sub-agents as tools instead of handoffs.
+
+PITFALLS / GOTCHAS
+- Hosted tools are tied to specific model/provider capabilities (both docs describe hosted tools in the context of Responses-model usage).
+- Tool outputs can be non-text (Python describes returning images/files via typed tool outputs).
+
+EXAMPLE POINTERS
+- Python hosted tools examples: https://github.com/openai/openai-agents-python/tree/09443fd044e5d58a523ab06e243ed68985788145/examples/tools
+- TS hosted tools examples: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/tools
+- TS “agents as tools” patterns: https://github.com/openai/openai-agents-js/tree/3b368cb7268a99073c542d4e339102a4012a92d4/examples/docs/tools
+
+NEEDS VERIFICATION (only if applicable)
+- None.
